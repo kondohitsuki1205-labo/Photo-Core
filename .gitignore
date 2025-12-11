@@ -1,0 +1,37 @@
+# --- OS / Editor (OSやエディタの設定ファイル) ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Python Core (実行時に作られるキャッシュ) ---
+__pycache__/
+*.pyc
+
+# --- Virtual Environments (仮想環境フォルダ) ---
+venv/
+.venv/
+env/
+
+# --- Environment variables (パスワード等の秘匿情報) ---
+# ※将来AWSキーなどを入れた時に誤送信を防止
+.env
+
+# --- Logs (エラーログ等) ---
+*.log
+
+# --- Jupyter Notebook (分析ツール用の一時ファイル) ---
+.ipynb_checkpoints/
+
+# --- Packaging & Build (アプリ配布時の生成物) ---
+# 将来exe化やパッケージ化する際に作られるフォルダ
+build/
+dist/
+*.egg-info/
+
+# --- Project Specific (このプロジェクト専用の除外設定) ---
+# 生成されたマーカー画像が入るフォルダ
+markers/
+
+# 今後、結合後の画像などを保存する予定のフォルダ
+output_images/
