@@ -1,11 +1,18 @@
 import cv2
+import os
 
 # マーカー設定（4x4）
 dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
 
-# 4枚のマーカーを生成して保存
+# 保存先フォルダの設定
+folder_name = "markers"
+os.makedirs(folder_name, exist_ok=True)
+
+# 4枚のマーカーを生成
 for id_num in range(4):
     marker_image = cv2.aruco.generateImageMarker(dictionary, id_num, 300)
-    filename = f"marker_{id_num}.png"
-    cv2.imwrite(filename, marker_image)
-    print(f"{filename} を保存しました")
+    
+# フォルダを指定して保存
+    save_path = f"{folder_name}/marker_{id_num}.png"
+    cv2.imwrite(save_path, marker_image)
+    print(f"{save_path} を保存しました")
