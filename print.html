@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ArUco Marker Print Sheet</title>
+    <style>
+        /* --- ベース設定 --- */
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* --- コンテナ設定 --- */
+        .sheet {
+            background-color: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 10mm;
+            box-sizing: border-box;
+            
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: flex-start;
+            gap: 10mm;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- マーカー個体 --- */
+        .marker {
+            width: 70mm;
+            height: 70mm;
+            border: 1px dashed #bbb;
+            padding: 5mm;
+            box-sizing: border-box;
+            background-color: white;
+        }
+
+        .marker img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            image-rendering: pixelated;
+        }
+
+        /* --- 画面用案内エリア --- */
+        .instructions {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .instructions h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .instructions p {
+            margin: 5px 0;
+        }
+        .note {
+            font-size: 0.9rem;
+            color: #666;
+            background-color: #e8e8e8;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        /* --- 印刷設定 --- */
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { margin: 0; padding: 0; background-color: white; }
+            .sheet { width: 100%; min-height: auto; box-shadow: none; margin: 0; }
+            .marker { border-color: #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instructions no-print">
+        <h1>🖨 ArUco Marker Printing Tool 🖨</h1>
+        <p>・<strong>Ctrl + P</strong> (Cmd + P) で印刷してください</p>
+        <p>・設定：用紙 <strong>A4</strong> / 倍率 <strong>100%</strong> / 余白 <strong>なし</strong></p>
+        
+        <p class="note">
+            ※ 点線に沿って切り取ってください（認識に必要な白い余白が含まれています）。
+        </p>
+    </div>
+
+    <div class="sheet" id="marker-container"></div>
+
+    <script>
+        const CONFIG = {
+            numMarkers: 4,
+            folderName: 'markers',
+            fileNamePrefix: 'marker_'
+        };
+
+        const container = document.getElementById('marker-container');
+        let htmlContent = '';
+
+        for (let i = 0; i < CONFIG.numMarkers; i++) {
+            const src = `${CONFIG.folderName}/${CONFIG.fileNamePrefix}${i}.png`;
+            htmlContent += `
+                <div class="marker">
+                    <img src="${src}" alt="ID:${i}" onerror="this.parentElement.style.display='none'">
+                </div>
+            `;
+        }
+        container.innerHTML = htmlContent;
+    </script>
+</body>
+</html>
